@@ -175,7 +175,7 @@ export default function Navbar() {
         ref={menuRef}
         aria-label="Menu"
         onClick={(e) => e.target === e.currentTarget && closeMenu()}
-        className="sheet pointer-events-auto mx-2 mb-2 mt-auto w-[calc(100%-1rem)] max-w-none rounded-[2rem] border border-white/10
+        className="sheet pointer-events-auto mx-2 mb-2 mt-auto w-[calc(100%-1rem)] max-w-none rounded-4xl border border-white/10
           bg-[oklch(0.19_0.018_58/0.94)] p-0 text-white backdrop-blur-xl md:hidden"
       >
         <div className="relative px-5 pt-4 pb-[calc(env(safe-area-inset-bottom)+1.25rem)]">

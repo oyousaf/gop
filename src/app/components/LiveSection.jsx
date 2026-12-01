@@ -160,7 +160,7 @@ export default function LiveSection() {
         role="tabpanel"
         aria-labelledby={`tab-${active}`}
         data-reveal
-        className="overflow-hidden rounded-[2rem] border border-line bg-surface p-2 shadow-[0_30px_80px_-40px_oklch(0.2_0.03_58/0.45)] md:p-3"
+        className="overflow-hidden rounded-4xl border border-line bg-surface p-2 shadow-[0_30px_80px_-40px_oklch(0.2_0.03_58/0.45)] md:p-3"
       >
         {!checked ? (
           <div className="flex aspect-video items-center justify-center rounded-3xl bg-surface-2">

@@ -71,11 +71,11 @@ export default function PrayerTimes() {
 
       <div
         data-reveal
-        className="grid overflow-hidden rounded-[2rem] border border-line bg-surface shadow-[0_30px_80px_-40px_oklch(0.2_0.03_58/0.45)] md:grid-cols-[1fr_1.15fr]"
+        className="grid overflow-hidden rounded-4xl border border-line bg-surface shadow-[0_30px_80px_-40px_oklch(0.2_0.03_58/0.45)] md:grid-cols-[1fr_1.15fr]"
       >
         {/* Focus: next prayer */}
         <div className="relative flex flex-col justify-between gap-10 bg-jade-deep p-8 text-white md:p-10">
-          <div aria-hidden="true" className="pattern-star absolute inset-0 opacity-[0.07]" />
+          <div aria-hidden="true" className="pattern-star absolute inset-0 opacity-7" />
 
           <div className="relative flex flex-wrap items-center justify-between gap-3">
             <p className="inline-flex items-center gap-2 text-white/80">

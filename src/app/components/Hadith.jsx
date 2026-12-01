@@ -116,7 +116,7 @@ function HadithCard({ hadith, index }) {
     <article
       data-reveal
       style={{ "--reveal-delay": `${(index % PAGE_SIZE) * 40}ms` }}
-      className="relative rounded-[2rem] bg-paper px-6 pb-10 pt-14 text-paper-ink shadow-[0_24px_60px_-36px_oklch(0.2_0.03_58/0.55)] ring-1 ring-black/5 sm:px-12"
+      className="relative rounded-4xl bg-paper px-6 pb-10 pt-14 text-paper-ink shadow-[0_24px_60px_-36px_oklch(0.2_0.03_58/0.55)] ring-1 ring-black/5 sm:px-12"
     >
       <span
         aria-hidden="true"
@@ -277,7 +277,7 @@ export default function Hadith({ initial }) {
       {loading && (
         <div aria-hidden="true" className="space-y-10">
           {[0, 1].map((n) => (
-            <div key={n} className="h-72 animate-pulse rounded-[2rem] bg-surface-2" />
+            <div key={n} className="h-72 animate-pulse rounded-4xl bg-surface-2" />
           ))}
         </div>
       )}

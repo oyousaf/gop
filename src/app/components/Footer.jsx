@@ -6,7 +6,7 @@ import InstallApp from "./InstallApp";
 export default function Footer() {
   return (
     <footer className="relative mt-16 overflow-hidden bg-[oklch(0.17_0.016_58)] text-white">
-      <div aria-hidden="true" className="pattern-star absolute inset-0 opacity-[0.04]" />
+      <div aria-hidden="true" className="pattern-star absolute inset-0 opacity-4" />
 
       <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         {/* Brand */}
