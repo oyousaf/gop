@@ -80,7 +80,7 @@ function HadithCard({ hadith, index }) {
     const text = [
       hadith.narrator,
       (isArabic ? hadith.arabic : hadith.content).replace(/\s+/g, " ").trim(),
-      source && `— ${source}${hadith.grade ? ` (${hadith.grade})` : ""}`,
+      source && `— ${source}${grade ? ` (${grade})` : ""}`,
     ]
       .filter(Boolean)
       .join("\n\n");
@@ -100,6 +100,10 @@ function HadithCard({ hadith, index }) {
   };
 
   const isArabic = lang === "ar" && hadith.arabic;
+  // Bukhari and Muslim are sahih by definition, so their chip says it already
+  const grade = hadith.sources?.some((s) => COLLECTION_LABELS[s]?.sahihayn)
+    ? null
+    : hadith.grade;
   const paragraphs = toParagraphs(isArabic ? hadith.arabic : hadith.content);
   const canExpand = fullHeight !== null && fullHeight > PREVIEW_HEIGHT + 8;
   const height = !canExpand
@@ -139,7 +143,7 @@ function HadithCard({ hadith, index }) {
         </h3>
       )}
 
-      <GradeBadge grade={hadith.grade} arabic={isArabic} />
+      <GradeBadge grade={grade} arabic={isArabic} />
 
       <div
         id={`hadith-body-${index}`}
