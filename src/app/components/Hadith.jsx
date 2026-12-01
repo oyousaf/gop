@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FiCheck, FiChevronDown, FiShare2 } from "react-icons/fi";
+import {
+  FiCheck,
+  FiCheckCircle,
+  FiChevronDown,
+  FiShare2,
+} from "react-icons/fi";
 import SectionHeading from "./SectionHeading";
 
 const PREVIEW_HEIGHT = 160;
@@ -16,7 +21,38 @@ const COLLECTION_LABELS = {
   abudawud: { en: "Sunan Abi Dawud", ar: "سنن أبي داود" },
 };
 
-const toParagraphs = (raw = "") =>
+const GRADE_LABELS = {
+  Sahih: { ar: "صحيح", strong: true },
+  "Hasan Sahih": { ar: "حسن صحيح", strong: true },
+  Hasan: { ar: "حسن" },
+};
+
+function GradeBadge({ grade, arabic }) {
+  const meta = GRADE_LABELS[grade];
+  if (!meta) return null;
+
+  return (
+    <p className="mb-6 flex justify-center">
+      <span
+        lang={arabic ? "ar" : "en"}
+        dir={arabic ? "rtl" : "ltr"}
+        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ring-1 ${
+          arabic ? "font-arabic text-sm" : "tracking-wide"
+        } ${
+          meta.strong
+            ? "bg-jade-deep/10 text-jade-deep ring-jade-deep/25"
+            : "bg-paper-ink/5 text-paper-ink ring-paper-ink/20"
+        }`}
+      >
+        <FiCheckCircle aria-hidden="true" className="size-3.5 shrink-0" />
+        <span className="sr-only">{arabic ? "الدرجة: " : "Grade: "}</span>
+        {arabic ? meta.ar : grade}
+      </span>
+    </p>
+  );
+}
+
+const toParagraphs =(raw = "") =>
   raw
     .split(/\n{2,}/)
     .map((p) => p.trim())
@@ -44,7 +80,7 @@ function HadithCard({ hadith, index }) {
     const text = [
       hadith.narrator,
       (isArabic ? hadith.arabic : hadith.content).replace(/\s+/g, " ").trim(),
-      source && `— ${source}`,
+      source && `— ${source}${hadith.grade ? ` (${hadith.grade})` : ""}`,
     ]
       .filter(Boolean)
       .join("\n\n");
@@ -102,6 +138,8 @@ function HadithCard({ hadith, index }) {
           {hadith.narrator}
         </h3>
       )}
+
+      <GradeBadge grade={hadith.grade} arabic={isArabic} />
 
       <div
         id={`hadith-body-${index}`}
