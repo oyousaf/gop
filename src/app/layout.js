@@ -62,10 +62,13 @@ export default function RootLayout({ children }) {
       className={`${geist.variable} ${instrumentSerif.variable} ${amiri.variable} ${notoNaskhArabic.variable}`}
     >
       <head>
-        {/* Flags JS before first paint so reveal animations start hidden, not flash */}
+        {/* Flags JS before first paint so reveal animations start hidden, not
+            flash, and forwards the old #prayer-times anchor to #salaah */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
+            __html:
+              "document.documentElement.classList.add('js');" +
+              "(function(){function f(){if(location.hash==='#prayer-times'){history.replaceState(history.state,'','#salaah');var s=document.getElementById('salaah');if(s)s.scrollIntoView()}}f();addEventListener('hashchange',f)})()",
           }}
         />
       </head>
