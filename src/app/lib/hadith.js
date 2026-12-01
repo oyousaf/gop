@@ -11,105 +11,88 @@ const safe = (v) => (typeof v === "string" ? v : v ? String(v) : "");
 
 /* ---------------------------------------------
    Hijri Month Keywords
+   Matched as whole words against normalised text
+   (see searchable()), so "Dhul-Hijja", "Dhu'l-Hijjah"
+   and "Dhu al-Hijjah" all count. The first keyword
+   with any matches is used for the month.
 --------------------------------------------- */
 const hijriMonthKeywords = {
   1: ["Muharram", "Ashura", "fasting", "repentance", "charity"],
   2: ["Safar", "travel", "hardship"],
-  3: ["Rabi ul Awwal", "Prophet", "mercy", "character"],
-  4: ["Rabi ul Thani", "knowledge", "sunnah"],
-  5: ["Jumada al Ula", "justice", "family"],
-  6: ["Jumada al Thani", "patience", "truthfulness"],
+  // The six books never name Rabi' al-Awwal, so lead with the
+  // Prophet's character and mercy rather than the month's name.
+  3: ["character", "mercy"],
+  4: ["knowledge", "sunnah"],
+  5: ["justice", "family"],
+  6: ["patience", "truthfulness"],
   7: ["Rajab", "forgiveness", "fasting"],
-  8: ["Shaban", "preparation", "barakah"],
+  8: [/\bsha ?ban\b/, "preparation", "barakah"],
   9: ["Ramadan", "fasting", "Quran"],
   10: ["Shawwal", "charity", "community"],
-  11: ["Dhul Qadah", "peace", "travel"],
-  12: ["Dhul Hijjah", "Hajj", "sacrifice"],
+  11: [/\bdh[iu](?:l|i| l| al)? ?qa ?dah?\b/, "peace", "travel"],
+  12: [/\bdh[iu](?:l|i| l| al)? ?hijj?ah?\b/, "Hajj", "sacrifice"],
 };
 
 const GLOBAL_FALLBACK = ["mercy", "charity", "faith"];
 
+const GRADE_RANK = { Sahih: 3, "Hasan Sahih": 2, Hasan: 1 };
+
 /* ---------------------------------------------
    Normalize
+   Lowercase, drop apostrophes/ayn marks, turn other
+   punctuation (hyphens etc.) into spaces.
 --------------------------------------------- */
-function normalize(text) {
-  return text
+function searchable(text) {
+  return safe(text)
     .toLowerCase()
-    .replace(/\s+/g, " ")
-    .replace(/[^\w\s]/g, "")
+    .replace(/['’‘`ʿʾ]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
     .trim();
+}
+
+function toPattern(keyword) {
+  if (keyword instanceof RegExp) return keyword;
+  return new RegExp(`\\b${searchable(keyword).replace(/ /g, " ?")}\\b`);
 }
 
 /* ---------------------------------------------
    Load Hadith Corpus
+   data/hadith-graded.json holds only Sahih and Hasan
+   hadith from the six books, built from the sunnah.com
+   grades by scripts/build-hadith.mjs.
 --------------------------------------------- */
 function loadHadithData() {
   if (HADITH_DATA) return;
 
-  const files = [
-    "bukhari.json",
-    "muslim.json",
-    "tirmidhi.json",
-    "nasai.json",
-    "ibnmajah.json",
-    "abudawud.json",
-  ];
-
+  const fp = path.join(process.cwd(), "data", "hadith-graded.json");
+  const raw = JSON.parse(fs.readFileSync(fp, "utf8"));
   const map = new Map();
 
-  for (const file of files) {
-    const collection = file.replace(".json", "");
-    const fp = path.join(process.cwd(), "data", "hadith", file);
-    if (!fs.existsSync(fp)) continue;
+  for (const h of raw.hadiths) {
+    const key = searchable(h.text);
+    const ref = { collection: h.collection, number: h.number };
+    const existing = map.get(key);
 
-    const raw = JSON.parse(fs.readFileSync(fp, "utf8"));
+    if (!existing) {
+      map.set(key, {
+        text: key,
+        original: h.text,
+        arabic: h.arabic || null,
+        narrator: safe(h.narrator),
+        grade: h.grade,
+        sources: [h.collection],
+        refs: [ref],
+        collectionTitles: raw.collections[h.collection],
+      });
+      continue;
+    }
 
-    const collectionTitles = {
-      en: raw?.metadata?.english?.title || collection,
-      ar: raw?.metadata?.arabic?.title || null,
-    };
-
-    const arr = Array.isArray(raw)
-      ? raw
-      : Array.isArray(raw?.hadiths)
-        ? raw.hadiths
-        : [];
-
-    for (const h of arr) {
-      const english =
-        h?.english?.text || h?.text?.english || h?.hadith?.text || "";
-      if (!english) continue;
-
-      const arabic =
-        typeof h?.arabic === "string"
-          ? h.arabic
-          : typeof h?.hadith?.arabic === "string"
-            ? h.hadith.arabic
-            : typeof h?.text?.arabic === "string"
-              ? h.text.arabic
-              : "";
-
-      const key = normalize(english);
-
-      const narrator = safe(
-        h?.narrator || h?.english?.narrator || h?.hadith?.narrator || "",
-      );
-
-      if (!map.has(key)) {
-        map.set(key, {
-          text: english.toLowerCase(),
-          original: english,
-          arabic: arabic || null,
-          narrator,
-          sources: [collection],
-          collectionTitles,
-        });
-      } else {
-        const existing = map.get(key);
-        if (!existing.sources.includes(collection)) {
-          existing.sources.push(collection);
-        }
-      }
+    if (!existing.sources.includes(h.collection)) {
+      existing.sources.push(h.collection);
+    }
+    existing.refs.push(ref);
+    if (GRADE_RANK[h.grade] > GRADE_RANK[existing.grade]) {
+      existing.grade = h.grade;
     }
   }
 
@@ -131,8 +114,8 @@ function buildMonthResults(month) {
   let matched = [];
 
   const search = (keyword) => {
-    const k = keyword.toLowerCase();
-    return HADITH_DATA.filter((h) => h.text.includes(k));
+    const pattern = toPattern(keyword);
+    return HADITH_DATA.filter((h) => pattern.test(h.text));
   };
 
   for (const k of keywords) {
@@ -151,7 +134,9 @@ function buildMonthResults(month) {
     content: h.original,
     arabic: h.arabic,
     narrator: h.narrator,
+    grade: h.grade,
     sources: h.sources,
+    refs: h.refs,
     collectionTitles: h.collectionTitles,
   }));
 
