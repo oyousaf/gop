@@ -39,7 +39,7 @@ export default function Hero() {
 
           <div className="mt-10 flex flex-wrap gap-3">
             <a
-              href="#prayer-times"
+              href="#salaah"
               className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-accent-ink transition-[filter] hover:brightness-105"
             >
               Today’s prayer times

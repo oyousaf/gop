@@ -39,7 +39,7 @@ function NextPrayerChip({ className = "" }) {
 
   return (
     <a
-      href="#prayer-times"
+      href="#salaah"
       className={`items-center gap-2 rounded-full bg-white/8 py-1.5 pl-2 pr-3.5 text-sm text-white/90 ring-1 ring-white/10
         transition-colors hover:bg-white/14 ${className}`}
     >

@@ -1,5 +1,5 @@
 export const navLinks = [
-  { id: "prayer-times", label: "Salaah", href: "#prayer-times" },
+  { id: "salaah", label: "Salaah", href: "#salaah" },
   { id: "live", label: "Live", href: "#live" },
   { id: "hadith", label: "Hadith", href: "#hadith" },
   { id: "news", label: "News", href: "#news" },

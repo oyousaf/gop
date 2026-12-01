@@ -15,7 +15,7 @@ export const SITE = {
 
 // Page sections, in reading order (used for sitelinks-style navigation data)
 export const SECTIONS = [
-  { id: "prayer-times", name: "Prayer times (Salaah)" },
+  { id: "salaah", name: "Prayer times (Salaah)" },
   { id: "live", name: "Live from Makkah, Madinah and Al-Aqsa" },
   { id: "hadith", name: "Hadith of the month" },
   { id: "news", name: "Palestine and Muslim world news" },

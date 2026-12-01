@@ -86,10 +86,10 @@ self.addEventListener("notificationclick", (event) => {
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((windows) => {
       const existing = windows.find((w) => new URL(w.url).origin === self.location.origin);
       if (existing) {
-        existing.navigate("/#prayer-times").catch(() => {});
+        existing.navigate("/#salaah").catch(() => {});
         return existing.focus();
       }
-      return self.clients.openWindow("/#prayer-times");
+      return self.clients.openWindow("/#salaah");
     }),
   );
 });

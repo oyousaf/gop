@@ -58,12 +58,12 @@ export default function PrayerTimes() {
 
   return (
     <section
-      id="prayer-times"
-      aria-labelledby="prayer-times-heading"
+      id="salaah"
+      aria-labelledby="salaah-heading"
       className="relative mx-auto max-w-6xl px-4 py-24 md:py-32"
     >
       <SectionHeading
-        id="prayer-times-heading"
+        id="salaah-heading"
         eyebrow="Salaah"
         arabic="الصلاة"
         title="Today’s prayer times"

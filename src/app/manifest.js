@@ -20,7 +20,7 @@ export default function manifest() {
       { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
-      { name: "Prayer times", short_name: "Salaah", url: "/#prayer-times" },
+      { name: "Prayer times", short_name: "Salaah", url: "/#salaah" },
       { name: "Watch live", short_name: "Live", url: "/#live" },
       { name: "Hadith", url: "/#hadith" },
     ],

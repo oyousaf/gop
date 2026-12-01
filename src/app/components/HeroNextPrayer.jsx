@@ -8,7 +8,7 @@ export default function HeroNextPrayer() {
 
   return (
     <a
-      href="#prayer-times"
+      href="#salaah"
       className="group block min-w-64 rounded-3xl border border-white/15 bg-black/30 p-5 text-white backdrop-blur-md transition-colors hover:bg-black/40"
     >
       <p className="text-xs uppercase tracking-[0.18em] text-white/60">
