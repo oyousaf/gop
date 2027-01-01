@@ -20,6 +20,8 @@ const nextConfig = {
   agentRules: false,
 
   experimental: {
+    // Stops Next 16.5+ writing AGENTS.md, which agentRules doesn't cover
+    agentUpgrade: false,
     optimizePackageImports: ["react-icons"],
   },
 
