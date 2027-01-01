@@ -12,9 +12,14 @@ export const navLinks = [
   },
 ];
 
-import { BsTwitterX, BsYoutube } from "react-icons/bs";
+import { BsTiktok, BsTwitterX, BsYoutube } from "react-icons/bs";
 
 export const socialLinks = [
+  {
+    name: "TikTok",
+    icon: <BsTiktok size={30} />,
+    url: "https://www.tiktok.com/@oyousaf1",
+  },
   {
     name: "Twitter",
     icon: <BsTwitterX size={30} />,

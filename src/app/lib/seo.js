@@ -10,7 +10,11 @@ export const SITE = {
     "Salaah times for your location, live streams from Makkah, Madinah and Al-Aqsa, authentic hadith in English and Arabic, Palestine news and a searchable boycott list.",
   ogImage: "/og-image.jpg",
   twitter: "@oyousaf_",
-  sameAs: ["https://x.com/oyousaf_", "https://www.youtube.com/@oyousaf_"],
+  sameAs: [
+    "https://www.tiktok.com/@oyousaf1",
+    "https://x.com/oyousaf_",
+    "https://www.youtube.com/@oyousaf_",
+  ],
 };
 
 // Page sections, in reading order (used for sitelinks-style navigation data)
